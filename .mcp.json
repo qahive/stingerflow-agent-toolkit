@@ -4,7 +4,8 @@
       "type": "http",
       "url": "https://api.stingerflow.com/mcp",
       "headers": {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${STINGERFLOW_API_TOKEN}"
       }
     }
   }

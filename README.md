@@ -95,6 +95,17 @@ description: Clear trigger description explaining when the agent should load thi
 
 All three platforms auto-discover `skills/*/SKILL.md` from the shared `skills/` folder.
 
+### Authentication (`STINGERFLOW_API_TOKEN`)
+
+Generate a StingerFlow Personal Access Token at [stingerflow.com/workspace/mcp-integration](https://www.stingerflow.com/workspace/mcp-integration):
+
+- **Antigravity**: Prompts for `STINGERFLOW_API_TOKEN` automatically in the plugin settings UI via `variables` in `mcp_config.json`.
+- **Claude Code & GitHub Copilot**: Export the token in your shell environment so `.mcp.json` interpolates `${STINGERFLOW_API_TOKEN}`:
+
+```bash
+export STINGERFLOW_API_TOKEN="your-token-here"
+```
+
 ### Configuring MCP Servers
 
 Keep `mcp_config.json` (Antigravity) and `.mcp.json` (Claude Code & Copilot) in sync whenever you add or update an MCP server:
