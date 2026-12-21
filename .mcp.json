@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "stingerflow-mcp": {
+      "type": "http",
+      "url": "https://api.stingerflow.com/mcp",
+      "headers": {
+        "Content-Type": "application/json"
+      }
+    }
+  }
+}

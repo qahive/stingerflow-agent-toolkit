@@ -1,0 +1,23 @@
+{
+  "name": "stingerflow-agent-toolkit",
+  "displayName": "Stingerflow Agent Toolkit",
+  "version": "0.1.0",
+  "description": "Cross-agent toolkit for Stingerflow test management, QA workflows, skills, and MCP integrations.",
+  "author": {
+    "name": "QAHive",
+    "url": "https://github.com/qahive"
+  },
+  "homepage": "https://github.com/qahive/stingerflow-agent-toolkit",
+  "repository": "https://github.com/qahive/stingerflow-agent-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "stingerflow",
+    "qa",
+    "testing",
+    "test-management",
+    "mcp",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
