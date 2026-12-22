@@ -59,6 +59,10 @@ Enable plugin via Antigravity App UI
 4. Enter your STINGERFLOW_API_TOKEN in the variable/credential field (you can generate one at https://www.stingerflow.com/workspace/mcp-integration).
 5. Toggle the plugin On / Enabled.
 
+#### Validate plugin.json, MCP servers, hooks, and component discovery
+
+agy plugin validate .antigravity-plugin
+
 ### Claude Code
 
 Install directly from GitHub via the marketplace catalog:
