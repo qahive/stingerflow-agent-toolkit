@@ -91,8 +91,21 @@ Generate a Personal Access Token at [stingerflow.com/workspace/mcp-integration](
 
 #### Antigravity
 
-1. Install the plugin (`agy plugin install https://github.com/qahive/stingerflow-agent-toolkit`).
-2. Open **Plugins** in the Antigravity APP, select **Stingerflow Agent Toolkit**, enter your `STINGERFLOW_API_TOKEN`, and toggle it **On**.
+1. Install Antigravity CLI
+   Mac
+
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+```
+
+Window using powershell
+
+```bash
+irm https://antigravity.google/cli/install.ps1 | iex
+```
+
+2. Install the plugin (`agy plugin install https://github.com/qahive/stingerflow-agent-toolkit`).
+3. Open **Plugins** in the Antigravity APP, select **Stingerflow Agent Toolkit**, enter your `STINGERFLOW_API_TOKEN`, and toggle it **On**.
 
 #### Claude Code
 
