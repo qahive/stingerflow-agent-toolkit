@@ -130,3 +130,12 @@ Keep `mcp_config.json` (Antigravity) and `.mcp.json` (Claude Code & Copilot) in 
 - Prefix server names with `stingerflow-` (e.g., `stingerflow-mcp`) to avoid global name collisions.
 - For **Streamable HTTP** servers, set `"url": "https://..."`.
 - For **Stdio** servers bundled inside `mcp/`, use portable paths (e.g., `${CLAUDE_PLUGIN_ROOT}/mcp/...` in `.mcp.json`).
+
+## Release
+
+Using Ai prompt
+
+```bash
+create release on github with zip ./skills/using-stingerflow-mcp folder as attached files:
+- using-stingerflow-mcp.zip
+```
