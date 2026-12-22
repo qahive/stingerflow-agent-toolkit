@@ -27,12 +27,12 @@ stingerflow-agent-toolkit/
 
 ### Platform Compatibility Matrix
 
-| Component | Antigravity | Claude Code | GitHub Copilot |
-| :--- | :--- | :--- | :--- |
-| **Plugin manifest** | `.antigravity-plugin/plugin.json` (or root `plugin.json`) | `.claude-plugin/plugin.json` | Root `plugin.json` |
-| **Marketplace catalog** | — | `.claude-plugin/marketplace.json` | `.github/plugin/marketplace.json` |
-| **Skills (shared)** | `skills/<name>/SKILL.md` | `skills/<name>/SKILL.md` | `skills/<name>/SKILL.md` |
-| **MCP servers** | `mcp_config.json` | `.mcp.json` | `.mcp.json` |
+| Component               | Antigravity                                               | Claude Code                       | GitHub Copilot                    |
+| :---------------------- | :-------------------------------------------------------- | :-------------------------------- | :-------------------------------- |
+| **Plugin manifest**     | `.antigravity-plugin/plugin.json` (or root `plugin.json`) | `.claude-plugin/plugin.json`      | Root `plugin.json`                |
+| **Marketplace catalog** | —                                                         | `.claude-plugin/marketplace.json` | `.github/plugin/marketplace.json` |
+| **Skills (shared)**     | `skills/<name>/SKILL.md`                                  | `skills/<name>/SKILL.md`          | `skills/<name>/SKILL.md`          |
+| **MCP servers**         | `mcp_config.json`                                         | `.mcp.json`                       | `.mcp.json`                       |
 
 ## Installation
 
@@ -45,7 +45,19 @@ Install into your global Antigravity plugins directory (or symlink for local dev
 ln -s "$(pwd)" ~/.gemini/config/plugins/stingerflow-agent-toolkit
 ```
 
-Or add the plugin to a workspace's `.agents/plugins/` directory.
+Install the local plugin folder into your profile
+
+```bash
+agy plugin install ../stingerflow-agent-toolkit
+```
+
+Enable plugin via Antigravity App UI
+
+1. In the left sidebar, click Plugins (labeled Customizations in earlier versions).
+2. Switch to the Installed tab.
+3. Find Stingerflow Agent Toolkit (stingerflow-agent-toolkit) and click it (or its ⋮ menu).
+4. Enter your STINGERFLOW_API_TOKEN in the variable/credential field (you can generate one at https://www.stingerflow.com/workspace/mcp-integration).
+5. Toggle the plugin On / Enabled.
 
 ### Claude Code
 
@@ -90,6 +102,7 @@ description: Clear trigger description explaining when the agent should load thi
 ---
 
 # Instructions
+
 ...
 ```
 

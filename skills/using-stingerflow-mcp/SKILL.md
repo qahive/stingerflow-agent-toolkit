@@ -9,6 +9,7 @@ description: Guidelines and context resolution for interacting with Stingerflow 
 
 Trigger this skill any time a request involves:
 
+- Setting up, initializing, switching, or configuring Stingerflow or the default **workspace** or **project**
 - Listing, fetching, searching, creating, updating, exporting, or deleting **test cases**
 - Synchronizing test case **automation status** when automation scripts are created or identified
 - Listing, fetching, creating, or updating **test suites**
@@ -24,6 +25,7 @@ This applies even if the user doesn't say "Stingerflow" or "MCP" by name — e.g
 
 - Prefer `listing_test_cases`, `listing_defects`, or `listing_test_runs` with `search` param over multiple separate calls when looking for something by name or partial match.
 - Never fabricate a `workspaceId` or `projectId` — always resolve via config file or explicit user input first.
+- **Always Link Stingerflow Entities in Output**: Whenever listing, summarizing, or referencing Stingerflow entities (projects, test cases, defects, or test runs) in chat responses, Markdown tables (e.g., the `Code` column), or artifacts, ALWAYS consult [references/generate-access-link.md](references/generate-access-link.md) and render the entity code/name as a clickable Markdown link (e.g., `[TEST001-D1019](https://www.stingerflow.com/project/test001/defects/{defectId})`). Resolve the project's `code` via `listing_projects` if not already known.
 - Always inspect/fetch an existing entity first before applying updates or revisions.
 - **Defect Descriptions MUST be HTML formatted**: Stingerflow uses a rich-text editor that stores and renders HTML (`<ul>`, `<ol>`, `<li>`, `<strong>`, `<p>`, `<span>`, `<code>`). Never send raw Markdown in the `description` parameter.
 - **Strict Project Scoping (No Cross-Project Fallback)**: All read, listing, and search operations must remain strictly scoped to the resolved `projectId`. If the active project yields 0 results (e.g., 0 open defects, 0 test cases), report 0 results directly for that project. Never search, scan, or include entities from other projects in the workspace unless the user explicitly requests across all projects or specifies another project.
@@ -47,7 +49,7 @@ Before calling any tool that requires `workspaceId` or `projectId`:
 1. Check [`.mcp/stingerflow-config.json`](/.mcp/stingerflow-config.json) at the project root.
 2. If the file exists, use its `workspaceId` and `projectId` as defaults for the tool call.
 3. If the user's request explicitly names a different workspace or project, use theirs instead — explicit user input always overrides the config file.
-4. If no config file exists and the tool call requires these fields, use the `ask_question` tool for `workspaceId` and `projectId` rather than guessing or omitting the field, and save into [`.mcp/stingerflow-config.json`](/.mcp/stingerflow-config.json).
+4. If [`.mcp/stingerflow-config.json`](/.mcp/stingerflow-config.json) does not exist and the tool call requires these fields, automatically trigger the **Switching Workspace / Project** workflow below to discover accessible workspaces and projects, prompt the user, and save the selection into [`.mcp/stingerflow-config.json`](/.mcp/stingerflow-config.json) rather than guessing or omitting the fields.
 
 *(Note: `generating_upload_url` only requires `filename` and does not need `workspaceId` or `projectId`.)*
 
@@ -58,6 +60,19 @@ Before calling any tool that requires `workspaceId` or `projectId`:
   "projectId": "699e681311a4a7d86d802a2c"
 }
 ```
+
+### Switching Workspace / Project (and Setup / Init)
+
+Treat user requests to set up or initialize Stingerflow (e.g., "setup stingerflow", "init stingerflow", "setup workspace", "init workspace") the same as switching workspaces. Also trigger this workflow automatically whenever [`.mcp/stingerflow-config.json`](/.mcp/stingerflow-config.json) does not exist.
+
+When triggered (e.g., "switch workspace", "change workspace", "setup", "init", or missing config file):
+
+1. Call `listing_workspaces` to fetch accessible workspaces and present them to the user via `ask_question` to select a workspace (if the user already specified an exact, unambiguous workspace name or ID, use it directly).
+2. Call `listing_projects` for the selected `workspaceId`:
+   - If more than 1 project exists, present the projects to the user via `ask_question` to select one.
+   - If exactly 1 project exists, select it automatically.
+   - If 0 projects exist, inform the user and do not fabricate a `projectId`.
+3. Save the selected `workspaceId` and `projectId` to [`.mcp/stingerflow-config.json`](/.mcp/stingerflow-config.json).
 
 ---
 
