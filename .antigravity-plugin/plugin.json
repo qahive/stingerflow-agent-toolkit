@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sf-toolkit",
+  "displayName": "Stingerflow Toolkit",
+  "version": "0.1.0",
+  "description": "Cross-agent toolkit for Stingerflow test management, QA workflows, skills, and MCP integrations.",
+  "author": {
+    "name": "QAHive",
+    "url": "https://github.com/qahive"
+  },
+  "homepage": "https://www.stingerflow.com",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Setup stingerflow",
+    "Create a new test run and log defects for failed cases",
+    "List open defects"
+  ]
+}

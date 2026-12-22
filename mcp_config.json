@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "stingerflow-mcp": {
+      "url": "https://api.stingerflow.com/mcp",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${STINGERFLOW_API_TOKEN}"
+      },
+      "variables": [
+        {
+          "name": "STINGERFLOW_API_TOKEN",
+          "title": "StingerFlow Personal Access Token",
+          "description": "Enter your personal StingerFlow API token.",
+          "link": "https://www.stingerflow.com/workspace/mcp-integration"
+        }
+      ]
+    }
+  }
+}
