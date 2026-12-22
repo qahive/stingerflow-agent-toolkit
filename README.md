@@ -8,9 +8,9 @@ Works from a single repository across **Antigravity**, **Claude Code**, and **Gi
 
 ## What's Included
 
-| Component | Name | Purpose |
-| :--- | :--- | :--- |
-| **MCP Server** | `stingerflow-mcp` | Connects your agent to `https://api.stingerflow.com/mcp` to read and manage Stingerflow workspaces, projects, test suites, test cases, components, defects, test runs, and signed upload URLs. |
+| Component       | Name                    | Purpose                                                                                                                                                                                                                       |
+| :-------------- | :---------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **MCP Server**  | `stingerflow-mcp`       | Connects your agent to `https://api.stingerflow.com/mcp` to read and manage Stingerflow workspaces, projects, test suites, test cases, components, defects, test runs, and signed upload URLs.                                |
 | **Agent Skill** | `using-stingerflow-mcp` | Guides the agent through Stingerflow QA workflows—context setup, defect lifecycle management, evidence uploads, test case syncing, automation status syncing, clickable link formatting, and approval gates before mutations. |
 
 ---
@@ -32,39 +32,50 @@ The toolkit configures the remote Streamable HTTP MCP server (`https://api.sting
 
 ## Bundled Skill (`using-stingerflow-mcp`)
 
-The [`using-stingerflow-mcp`](skills/using-stingerflow-mcp/SKILL.md) skill automatically activates whenever you ask your agent to work with Stingerflow entities—even if you don't mention "Stingerflow" or "MCP" explicitly (for example: *"log a defect"*, *"sync my test cases"*, or *"mark this automated test as automated"*).
+The [`using-stingerflow-mcp`](skills/using-stingerflow-mcp/SKILL.md) skill automatically activates whenever you ask your agent to work with Stingerflow entities—even if you don't mention "Stingerflow" or "MCP" explicitly (for example: _"log a defect"_, _"sync my test cases"_, or _"mark this automated test as automated"_).
 
 ### Key Functions & Workflows
 
 #### 1. Workspace & Project Context Resolution
+
 - Reads default `workspaceId` and `projectId` from `.mcp/stingerflow-config.json` in your project root.
-- Automatically guides you through selecting a workspace and project on first use (or when you ask to *"setup"* or *"switch workspace"*) and saves your selection locally.
+- Automatically guides you through selecting a workspace and project on first use (or when you ask to _"setup"_ or _"switch workspace"_) and saves your selection locally.
 - Enforces **strict project scoping** so reads and searches never leak across unrelated projects unless you explicitly ask.
 
 #### 2. Structured Defect Management
+
 Reference: [`references/defect-management.md`](skills/using-stingerflow-mcp/references/defect-management.md) | Template: [`resources/defect-template.md`](skills/using-stingerflow-mcp/resources/defect-template.md)
+
 - **Creating defects**: Reviews and clarifies the defect title (always preserving your original title as an option), asks for the target environment (`Staging`, `Beta`, `Production`), prompts for any missing details (Test Data, Steps to Reproduce, Actual Result, Expected Result), and formats descriptions in clean rich-text HTML.
 - **Revising defects**: Inspects the existing defect first, validates status transitions (`open` → `in_progress` → `resolved` → `closed` / `reopen` / `invalid`), and preserves the original description by appending dated revision notes.
 - **Severity & metadata hygiene**: Applies a standard severity matrix (`critical`, `high`, `medium`, `low`), matches components strictly (proposing a new component instead of force-fitting), and never auto-generates unrequested tags.
 
 #### 3. Evidence & Artifact Uploads
+
 Reference: [`references/upload-artifacts.md`](skills/using-stingerflow-mcp/references/upload-artifacts.md)
+
 - Prompts for supporting evidence (screenshots, log files, screen recordings) during defect creation or verification updates.
 - Generates a pre-signed GCS upload URL via `generating_upload_url`, uploads the file directly via HTTP `PUT` with the matching `Content-Type`, and embeds images inline (`<img>`) or links non-image artifacts (`<a>`) in the defect description.
 
 #### 4. Local-to-Stingerflow Test Case Synchronization
+
 Reference: [`references/sync-test-cases.md`](skills/using-stingerflow-mcp/references/sync-test-cases.md)
+
 - Reads local test case definitions and compares them against remote Stingerflow suites and test cases.
 - Categorizes each case into `ADD`, `UPDATE`, `DELETE`, or `SKIP` to prevent duplicate suites or test cases.
 - Updates local files with resolved Stingerflow IDs and codes after sync completes.
 
 #### 5. Test Automation Status Synchronization
+
 Reference: [`references/sync-test-automation-status.md`](skills/using-stingerflow-mcp/references/sync-test-automation-status.md)
+
 - Inspects automated test scripts (scenarios, assertions, tags/annotations) and validates a 1-to-1 match with Stingerflow test cases—pausing to ask you if a match is ambiguous.
 - Updates `automationStatus` to `"automated"` (`toBeAutomated: false`) and re-queries Stingerflow to verify the final state.
 
 #### 6. Clickable Access Links & Approval Guardrails
+
 Reference: [`references/generate-access-link.md`](skills/using-stingerflow-mcp/references/generate-access-link.md)
+
 - **Direct Links**: Renders referenced projects, test cases, defects, and test runs as clickable Stingerflow URLs in responses, tables, and artifacts.
 - **Confirmation Before Mutations**: Before executing any write operation (creating/updating test cases, suites, components, defects, or test runs), the agent generates an **Implementation Plan** and waits for your explicit confirmation.
 
@@ -79,22 +90,27 @@ Generate a Personal Access Token at [stingerflow.com/workspace/mcp-integration](
 ### 2. Install & Configure
 
 #### Antigravity
-1. Install the plugin (`agy plugin install <path-to-stingerflow-agent-toolkit>` or symlink into `~/.gemini/config/plugins/stingerflow-agent-toolkit`).
-2. Open **Plugins** in the Antigravity UI, select **Stingerflow Agent Toolkit**, enter your `STINGERFLOW_API_TOKEN`, and toggle it **On**.
+
+1. Install the plugin (`agy plugin install https://github.com/qahive/stingerflow-agent-toolkit`).
+2. Open **Plugins** in the Antigravity APP, select **Stingerflow Agent Toolkit**, enter your `STINGERFLOW_API_TOKEN`, and toggle it **On**.
 
 #### Claude Code
+
 ```bash
 export STINGERFLOW_API_TOKEN="your-token-here"
 ```
+
 ```bash
 /plugin marketplace add qahive/stingerflow-agent-toolkit
 /plugin install stingerflow-agent-toolkit@qahive-stingerflow
 ```
 
 #### GitHub Copilot (CLI & VS Code)
+
 ```bash
 export STINGERFLOW_API_TOKEN="your-token-here"
 ```
+
 ```bash
 copilot plugin marketplace add qahive/stingerflow-agent-toolkit
 copilot plugin install stingerflow-agent-toolkit@qahive-stingerflow
@@ -106,12 +122,12 @@ copilot plugin install stingerflow-agent-toolkit@qahive-stingerflow
 
 Once installed, try asking your agent:
 
-- *"Setup Stingerflow workspace and project for this repo"*
-- *"List open high-severity defects in the current project"*
-- *"Log a defect: checkout button stays disabled after applying a valid promo code"*
-- *"Update defect `PROJ-D1015` status to resolved with my fix summary"*
-- *"Sync local test cases in `docs/test-cases/` with Stingerflow"*
-- *"Sync test automation status for `tests/e2e/auth/login.spec.ts`"*
+- _"Setup Stingerflow workspace and project for this repo"_
+- _"List open high-severity defects in the current project"_
+- _"Log a defect: checkout button stays disabled after applying a valid promo code"_
+- _"Update defect `PROJ-D1015` status to resolved with my fix summary"_
+- _"Sync local test cases in `docs/test-cases/` with Stingerflow"_
+- _"Sync test automation status for `tests/e2e/auth/login.spec.ts`"_
 
 ---
 

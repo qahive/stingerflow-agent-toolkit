@@ -9,7 +9,7 @@
     "url": "https://github.com/qahive"
   },
   "homepage": "https://www.stingerflow.com",
-  "logo": "assets/logo.svg",
+  "logo": ".antigravity-plugin/assets/logo.svg",
   "suggestedPrompts": [
     "Setup stingerflow",
     "Create a new test run and log defects for failed cases",
